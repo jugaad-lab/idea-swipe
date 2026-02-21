@@ -375,6 +375,58 @@
     .keyboard-hint { display: none; }
   }
 
+  /* Splash screen */
+  .splash {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.4s, transform 0.4s;
+  }
+  .splash.dismissed {
+    opacity: 0;
+    transform: scale(1.1);
+    pointer-events: none;
+  }
+  .splash-content { text-align: center; }
+  .splash-emoji { font-size: 80px; margin-bottom: 16px; }
+  .splash-content h2 {
+    font-size: 36px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  .splash-content p {
+    color: var(--text-dim);
+    font-size: 16px;
+    margin-bottom: 32px;
+  }
+  .splash-instructions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .si {
+    font-size: 18px;
+    color: var(--text);
+  }
+  .splash-btn {
+    padding: 14px 40px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    color: white;
+    border: none;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
   /* Haptic pulse animation */
   @keyframes pulse-approve {
     0% { box-shadow: 0 0 0 0 rgba(0,184,148,0.4); }
@@ -405,6 +457,21 @@
     <button class="action-btn btn-approve" onclick="swipeAction('approve')" title="Approve">✓</button>
   </div>
   <div class="keyboard-hint">← → ↑ keys or swipe</div>
+</div>
+
+<!-- Splash / onboarding -->
+<div class="splash" id="splash" onclick="dismissSplash()">
+  <div class="splash-content">
+    <div class="splash-emoji">🔥</div>
+    <h2>IdeaSwipe</h2>
+    <p>Swipe through your ideas<br>like you're on Tinder</p>
+    <div class="splash-instructions">
+      <div class="si">👈 Left = Pass</div>
+      <div class="si">👉 Right = Approve</div>
+      <div class="si">👆 Up = Priority</div>
+    </div>
+    <button class="splash-btn">Let's Go!</button>
+  </div>
 </div>
 
 <div class="results" id="results">
@@ -733,6 +800,12 @@ document.addEventListener('keydown', (e) => {
   else if (e.key === 'ArrowUp') swipeAction('priority');
   else if (e.key === 'z' && (e.ctrlKey || e.metaKey)) undoSwipe();
 });
+
+function dismissSplash() {
+  const splash = document.getElementById('splash');
+  splash.classList.add('dismissed');
+  setTimeout(() => splash.remove(), 500);
+}
 
 // Register SW
 if ('serviceWorker' in navigator) {
